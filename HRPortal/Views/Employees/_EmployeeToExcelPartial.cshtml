@@ -1,0 +1,18 @@
+﻿<div class="modal fade" id="excelModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Excel Export Ready</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Your Excel file has been successfully generated.</p>
+                <a id="excelDownloadLink" class="btn btn-primary" target="_blank">Open Excel</a>
+                <div id="excelPreviewTable" style="margin-top:20px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SheetJS library -->
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>

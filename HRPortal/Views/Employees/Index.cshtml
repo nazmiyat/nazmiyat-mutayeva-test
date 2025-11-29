@@ -1,0 +1,75 @@
+﻿@using HRPortal.Models.DTOModels
+@model List<EmployeeModel>
+
+
+<div class="row border border-default">
+
+    <div class="bg-primary text-center p-2 col-md-12">
+        <p class="lead text-white">LIST OF EMPLOYEE</p>
+    </div>
+
+    <div class="bg-primary p-2 mb-2 col-2 text-center d-block d-sm-block">
+        <p><a class="text-black sortAndFilter" data-name="FullName">FullName</a></p>
+    </div>
+    <div class="bg-primary p-2 mb-2 col-1 text-center d-block small">
+        <p><a class="text-black sortAndFilter" data-name="Position">Position</a></p>
+    </div>
+
+    <div class="bg-primary p-2 mb-2 col-2 text-center d-block d-sm-block">
+        <p><a class="text-black sortAndFilter" data-name="Department">Department</a></p>
+    </div>
+    <div class="bg-primary p-2 mb-2 col-1 text-center d-block d-sm-block small">
+        <p><a class="text-black sortAndFilter" data-name="HireDate">HireDate</a></p>
+    </div>
+
+    <div class="bg-primary p-2 mb-2 col-2 text-center d-block d-sm-block">
+        <p><a class="text-black sortAndFilter" data-name="Email">Email</a></p>
+    </div>
+    <div class="bg-primary p-2 mb-2 col-1 text-center d-block d-sm-block small">
+        <p><a class="text-black sortAndFilter" data-name="Phone">Phone</a></p>
+    </div>
+    <div class="bg-primary p-2 mb-2 col-1 text-center d-block d-sm-block small">
+        <p><a class="text-black sortAndFilter" data-name="Salary">Salary</a></p>
+    </div>
+    <div class="bg-primary text-white p-2 mb-2 col-2 text-center d-block d-sm-block">
+    </div>
+    <div class="row" id="employees">
+        @await Html.PartialAsync("_EmployeesPartial", Model)
+    </div>
+
+
+    <div class="py-2 col-3 text-center d-none d-sm-block gateway">
+        <p></p>
+    </div>
+    <div class="py-2 even col-3 text-center">
+        <p class="text-danger lead font-weight-bold">
+            <a class='btn btn-info btn-xs' id="excelBtn" href="#">
+                <span class="glyphicon glyphicon-edit"></span>Export to  Excel
+            </a>
+        </p>
+    </div>
+
+    <div class="py-2 col-3 text-center d-block d-sm-none">
+        <p>YVR</p>
+    </div>
+    <div class="py-2 odd col-3 text-center">
+        <p class="text-danger lead font-weight-bold">
+            <a class='btn btn-info btn-xs' href="#" data-bs-toggle="modal" data-bs-target="#actionModal">
+                <span class="glyphicon glyphicon-edit"></span> Add New Row
+            </a>
+        </p>
+    </div>
+
+    <div class="text-center border py-4 col-md text-secondary">
+        <p></p>
+    </div>
+
+</div>
+
+<div id="actionModalContainer">
+    @await Html.PartialAsync("_EmployeeActionPartial", (EmployeeModel)new EmployeeModel())
+</div>
+
+@await Html.PartialAsync("_EmployeeDeleteConfirmationPartial")
+
+@await Html.PartialAsync("_EmployeeToExcelPartial")

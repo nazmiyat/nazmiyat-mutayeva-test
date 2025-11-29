@@ -1,0 +1,47 @@
+﻿@using HRPortal.Models.DTOModels
+@model List<EmployeeModel>
+
+<div class="text-center p-2 col-md-12 text-white bg-primary border-top">
+    <p>Total employees: @(Model != null && Model.Count > 0 ? Model.Count : 0)</p>
+</div>
+
+@if (Model != null)
+{
+    @foreach (var employee in Model)
+    {
+        <div class="mark p-2 mb-2 col-2 text-center d-none d-sm-block">
+            <p>@employee.FullName</p>
+        </div>
+        <div class="mark p-2 mb-2 col-1 text-center d-block small">
+            <p>@employee.Position</p>
+        </div>
+
+        <div class="mark p-2 mb-2 col-2 text-center d-block d-sm-block">
+            <p>@employee.Department</p>
+        </div>
+        <div class="mark p-2 mb-1 col-1 text-center d-block d-sm-block small">
+            <p>@employee.HireDate</p>
+        </div>
+
+        <div class="mark p-2 mb-2 col-2 text-center d-block d-sm-block">
+            <p>@employee.Email</p>
+        </div>
+        <div class="mark p-2 mb-1 col-1 text-center d-block d-sm-block small">
+            <p>@employee.Phone</p>
+        </div>
+        <div class="mark p-2 mb-1 col-1 text-center d-block d-sm-block small">
+            <p>@employee.Salary</p>
+        </div>
+        <div class="mark text-white p-2 mb-2 col-2 text-center d-none d-sm-block">
+            <p>
+                <a class="btn btn-info btn-xs edit-btn editEmployee" data-id="@employee.EmployeeID" href="#" data-bs-toggle="modal">
+                    <span class="glyphicon glyphicon-edit"></span> Edit
+                </a>
+
+                <a href="#" class="btn btn-danger btn-xs btnDelete" id="delEmployee" data-bs-toggle="modal" data-id="@employee.EmployeeID">
+                    <span class="glyphicon glyphicon-remove"></span> Del
+                </a>
+            </p>
+        </div>
+    }
+}
